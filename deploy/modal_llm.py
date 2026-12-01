@@ -13,7 +13,7 @@
 .env 設定（網址後面要加 /v1）：
     LLM_PROVIDER=modal
     LLM_BASE_URL=https://<部署印出的網址>/v1
-    LLM_MODEL=Qwen/Qwen2.5-7B-Instruct
+    LLM_MODEL=Qwen/Qwen2.5-14B-Instruct
     LLM_API_KEY=<上面設的 VLLM_API_KEY>
 
 費用：GPU 只在有請求時開機，閒置 SCALEDOWN_MINUTES 分鐘後自動關機，關機後不計費。
@@ -29,9 +29,9 @@ import subprocess
 
 import modal
 
-MODEL_NAME = os.environ.get("CIVSIM_MODEL", "Qwen/Qwen2.5-7B-Instruct")  # 開源、中文好、不用另外申請權限
+MODEL_NAME = os.environ.get("CIVSIM_MODEL", "Qwen/Qwen2.5-14B-Instruct")  # 開源、中文好、不用另外申請權限
 HF_CACHE = "/root/.cache/huggingface"
-GPU = "L4"  # 24 GB，跑 7B～8B 模型夠用；約 $0.80／小時（2026/11 Modal 價格頁）
+GPU = "L40S"  # Modal 免費方案有 L40S、A100、T4，L40S 最快、最省錢
 MAX_MODEL_LEN = 16384  # prompt 最長的是反思（天災報告 + 記憶），約幾千 token
 SCALEDOWN_MINUTES = 5  # 閒置幾分鐘後關機；太短會常常冷啟動，太長會多付閒置的錢
 PORT = 8000
